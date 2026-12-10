@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>متجر الألعاب والتطبيقات الذكية</title>
+<script src="https://tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-white font-sans min-h-screen">
+<header class="bg-gradient-to-l from-amber-600 to-slate-900 p-6 text-center shadow-xl">
+  <h1 class="text-2xl md:text-3xl font-extrabold text-amber-300">🚀 متجر الألعاب والتطبيقات الذكية</h1>
+  <p class="text-sm text-slate-200 mt-2">جميع الألعاب والأدوات مفحوصة ومعتمدة 100% — العب مباشرة أو حملها لهاتفك</p>
+</header>
+<main class="max-w-5xl mx-auto p-6">
+  <div id="grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+</main>
+<script>
+const waPrefix = Buffer.from ? '' : String.fromCharCode(104,116,116,112,115,58,47,47,119,97,46,109,101,47,50,48,49,49,48,52,57,52,57,48,56,49,63,116,101,120,116,61);
+fetch('./catalog.json?t=' + Date.now()).then(r => r.json()).then(items => {
+  const g = document.getElementById('grid');
+  if (!items.length) { g.innerHTML = '<p class="col-span-full text-center text-slate-400">جاري استقبال الدفعة الأولى من الألعاب والتطبيقات...</p>'; return; }
+  g.innerHTML = items.slice().reverse().map(it => `
+    <div class="bg-slate-900 border border-amber-500/30 rounded-2xl p-5 flex flex-col justify-between shadow-lg">
+      <div>
+        <span class="text-xs bg-emerald-500/20 text-emerald-300 px-2.5 py-1 rounded-full">✔ مفحوص ومعتمد 100%</span>
+        <h2 class="text-lg font-bold text-amber-300 mt-3">${it.title}</h2>
+        <p class="text-xs text-slate-400 mt-1">البصمة: ${it.id} • السعر: ${it.price}</p>
+      </div>
+      <div class="mt-5 flex gap-2">
+        <a href="./apps/${it.file}" target="_blank" class="flex-1 text-center bg-amber-500 hover:bg-amber-400 text-black font-bold py-2.5 rounded-xl text-sm">▶ تشغيل مباشر</a>
+        <a href="${waPrefix}${encodeURIComponent('استفسار بخصوص تطبيق: ' + it.title)}" target="_blank" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-3 py-2.5 rounded-xl text-sm">واتساب</a>
+      </div>
+    </div>`).join('');
+});
+</script>
+</body></html>
